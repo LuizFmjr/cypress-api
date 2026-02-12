@@ -1,0 +1,78 @@
+name: Cypress API Tests
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+  pull_request:
+    branches:
+      - main
+      - develop
+  workflow_dispatch:
+  schedule:
+    - cron: '0 8 * * 1-5'  # Executa de segunda a sexta às 8h UTC
+
+jobs:
+  cypress-api-tests:
+    runs-on: ubuntu-latest
+    
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [18.x]
+    
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+      
+      - name: Setup Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: 'npm'
+      
+      - name: Instalar dependências
+        run: npm ci
+      
+      - name: Verificar versão do Cypress
+        run: npx cypress --version
+      
+      - name: Executar testes de API
+        run: npm run test:api
+        continue-on-error: true
+      
+      - name: Upload dos relatórios HTML
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cypress-reports
+          path: cypress/reports/
+          retention-days: 30
+      
+      - name: Upload dos screenshots (se houver falhas)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cypress-screenshots
+          path: cypress/screenshots/
+          retention-days: 30
+      
+      - name: Upload dos vídeos (se configurado)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cypress-videos
+          path: cypress/videos/
+          retention-days: 7
+          if-no-files-found: ignore
+      
+      - name: Publicar resultado dos testes
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: |
+            cypress/reports/
+            cypress/screenshots/
+          retention-days: 30

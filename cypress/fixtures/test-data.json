@@ -1,0 +1,34 @@
+{
+  "users": [
+    {
+      "nome": "Fulano da Silva",
+      "email": "fulano@qa.com.br",
+      "password": "teste123",
+      "administrador": "true"
+    },
+    {
+      "nome": "Maria Santos",
+      "email": "maria.santos@qa.com.br",
+      "password": "senha123",
+      "administrador": "false"
+    }
+  ],
+  "login": {
+    "email": "fulano@qa.com",
+    "password": "teste"
+  },
+  "produtos": [
+    {
+      "nome": "Logitech MX Vertical",
+      "preco": 470,
+      "descricao": "Mouse ergonômico",
+      "quantidade": 381
+    }
+  ],
+  "endpoints": {
+    "usuarios": "/usuarios",
+    "login": "/login",
+    "produtos": "/produtos",
+    "carrinhos": "/carrinhos"
+  }
+}
