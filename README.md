@@ -26,11 +26,6 @@ cypress/
 ├── e2e/
 │   └── api/
 │       ├── usuarios.cy.js        # Testes de usuários (ServeRest)
-│       ├── login.cy.js           # Testes de autenticação
-│       ├── produtos.cy.js        # Testes de produtos
-│       ├── users.cy.js           # Exemplo com JSONPlaceholder
-│       ├── posts.cy.js           # Exemplo com JSONPlaceholder
-│       └── comments.cy.js        # Exemplo com JSONPlaceholder
 ├── fixtures/
 │   ├── test-data.json           # Dados de teste
 │   └── schemas.js               # Schemas JSON para validação
@@ -43,7 +38,6 @@ cypress/
 │   └── env.config.js            # Variáveis de ambiente
 ├── reports/                     # Relatórios de execução
 ├── screenshots/                 # Screenshots de falhas
-└── videos/                      # Vídeos das execuções
 
 cypress.config.js                # Configuração principal do Cypress
 package.json                     # Dependências e scripts
@@ -344,38 +338,3 @@ Para dúvidas ou problemas, consulte a [documentação oficial do Cypress](https
   "administrador": "true" | "false"
 }
 ```
-
-### Login (`/login`)
-- **POST** `/login` - Realiza autenticação
-
-**Schema de Login:**
-```json
-{
-  "email": "string",
-  "password": "string"
-}
-```
-
-### Produtos (`/produtos`)
-- **GET** `/produtos` - Lista todos os produtos
-- **GET** `/produtos/{_id}` - Busca produto por ID
-- **POST** `/produtos` - Cadastra novo produto (requer autenticação admin)
-- **PUT** `/produtos/{_id}` - Atualiza produto (requer autenticação admin)
-- **DELETE** `/produtos/{_id}` - Exclui produto (requer autenticação admin)
-
-**Schema de Produto:**
-```json
-{
-  "nome": "string",
-  "preco": number,
-  "descricao": "string",
-  "quantidade": number
-}
-```
-
-### Carrinhos (`/carrinhos`)
-- **GET** `/carrinhos` - Lista todos os carrinhos
-- **GET** `/carrinhos/{_id}` - Busca carrinho por ID
-- **POST** `/carrinhos` - Cadastra novo carrinho (requer autenticação)
-- **DELETE** `/carrinhos/concluir-compra` - Conclui compra
-- **DELETE** `/carrinhos/cancelar-compra` - Cancela compra
